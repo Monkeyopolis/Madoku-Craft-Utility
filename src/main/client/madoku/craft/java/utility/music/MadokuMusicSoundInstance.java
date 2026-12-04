@@ -34,8 +34,7 @@ public final class MadokuMusicSoundInstance extends AbstractSoundInstance {
 	}
 
 	@Override
-	public WeighedSoundEvents getOrResolve(SoundManager soundManager) {
-		this.soundEvent = resolvedEvent;
+	public WeighedSoundEvents resolve(SoundManager soundManager) {
 		return resolvedEvent;
 	}
 }

@@ -100,7 +100,7 @@ public final class MadokuSmeltingManager {
 		// This hook runs after vanilla has processed the current real furnace tick.
 		// Use per-furnace absolute clocks so command/sleep jumps cannot be lost while
 		// furnace work is processed directly from the furnace tick hook.
-		long currentWorldTime = level.getOverworldClockTime();
+		long currentWorldTime = level.getDayTime();
 		long previousWorldTime = lastProcessedWorldTime.getOrDefault(key, currentWorldTime);
 		long currentGameTime = level.getGameTime();
 		long previousGameTime = lastProcessedGameTime.getOrDefault(key, currentGameTime);

@@ -4,6 +4,7 @@ import madoku.craft.java.utility.smelting.SmeltingAPIManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.FuelValues;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,7 +35,7 @@ public abstract class FurnaceCookTimeMixin {
 
 	@Inject(method = "getBurnDuration", at = @At("RETURN"), cancellable = true)
 	private void madokuCraft$adjustFuelDuration(
-		ServerLevel world,
+		FuelValues fuelValues,
 		ItemStack stack,
 		CallbackInfoReturnable<Integer> cir
 	) {

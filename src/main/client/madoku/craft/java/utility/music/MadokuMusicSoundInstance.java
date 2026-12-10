@@ -5,6 +5,7 @@ import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -30,12 +31,12 @@ public final class MadokuMusicSoundInstance extends AbstractSoundInstance {
 		this.pitch = 1.0F;
 		this.attenuation = SoundInstance.Attenuation.NONE;
 		this.relative = true;
-		this.resolvedEvent = new WeighedSoundEvents(eventId, "subtitles.madoku_craft.music");
+		this.resolvedEvent = new WeighedSoundEvents(Component.translatable("subtitles.madoku_craft.music"));
 	}
 
 	@Override
-	public WeighedSoundEvents getOrResolve(SoundManager soundManager) {
+	public boolean resolveAndSelectSound(SoundManager soundManager) {
 		this.soundEvent = resolvedEvent;
-		return resolvedEvent;
+		return true;
 	}
 }

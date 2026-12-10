@@ -9,7 +9,6 @@ import net.minecraft.world.inventory.AbstractFurnaceMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.level.Level;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -58,7 +57,7 @@ public abstract class FurnaceMenuMixin {
 		}
 
 		float progress = (float) normalizedLitTime / (float) normalizedDuration;
-		cir.setReturnValue(Mth.clamp(progress, 0.0F, 1.0F));
+		cir.setReturnValue(Math.clamp(progress, 0.0F, 1.0F));
 	}
 
 	@Inject(method = "canSmelt", at = @At("RETURN"), cancellable = true)
